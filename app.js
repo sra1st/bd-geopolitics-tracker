@@ -164,16 +164,17 @@ function bindControls() {
     if (curated) renderChart(curated);
   });
 
-  document.getElementById("theme-toggle").addEventListener("click", () => {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const syncAria = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const toggleBtn = document.getElementById("theme-toggle");
-    if (isDark) {
-      document.documentElement.setAttribute("data-theme", "light");
-      toggleBtn.setAttribute("aria-label", "Switch to dark mode");
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      toggleBtn.setAttribute("aria-label", "Switch to light mode");
-    }
+    toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  syncAria();
+
+  toggleBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    syncAria();
     const curated = state.curatedByNumeric.get(state.selectedNumeric);
     if (curated) renderChart(curated);
   });

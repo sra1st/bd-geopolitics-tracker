@@ -67,7 +67,21 @@ body {
 .brand-group { display: flex; align-items: center; gap: 0.85rem; }
 .brand-logo { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: block; }
 .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-.masthead h1 { font-family: "Newsreader", Georgia, serif; font-size: 1.5rem; font-weight: 600; }
+.brand-title { font-family: "Newsreader", Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+
+.site-nav { display: flex; align-items: center; gap: 0.35rem; }
+.nav-link {
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.nav-link:hover { color: var(--ink); background: var(--surface-2); }
+.nav-link.active { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 
 .masthead-controls { display: flex; align-items: center; gap: 0.6rem; }
 
@@ -250,8 +264,39 @@ body {
 .matrix-table td:first-child { font-weight: 600; color: var(--ink); }
 .mono { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
 
+/* Minimal About Page */
+.about-shell { max-width: 760px; margin: 2.5rem auto 0; }
+.about-card { padding: 2rem; display: flex; flex-direction: column; gap: 1.75rem; }
+.about-profile { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.about-avatar { width: 112px; height: 112px; border-radius: 24px; border: 1px solid var(--line); object-fit: cover; flex-shrink: 0; }
+.about-bio { flex: 1; min-width: 240px; }
+.about-title { font-family: "Newsreader", Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin-top: 0.2rem; }
+.about-summary { margin-top: 0.65rem; color: var(--ink-2); font-size: 0.96rem; max-width: 56ch; }
+
+.about-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.about-group { display: flex; flex-direction: column; gap: 0.6rem; }
+.about-link-row { display: flex; flex-direction: column; gap: 0.55rem; }
+.about-link {
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.about-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+
 .footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
 .footer-brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink); font-size: 0.9rem; }
+.footer-links { display: flex; align-items: center; gap: 0.5rem; }
+.footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: var(--accent); }
 .empty-state { font-size: 0.86rem; color: var(--muted); padding: 0.6rem 0; }
 
 @media (max-width: 1080px) {
@@ -262,6 +307,7 @@ body {
 }
 
 @media (max-width: 640px) {
-  .split-grid { grid-template-columns: 1fr; }
+  .split-grid, .about-links { grid-template-columns: 1fr; }
   .kpi-strip, .stat-grid { grid-template-columns: 1fr; }
+  .about-card { padding: 1.35rem; }
 }
