@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,16 +24,8 @@
         </div>
 
         <div class="masthead-controls">
-          <div class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <input id="search-input" type="search" placeholder="Search any country, capital, region..." autocomplete="off" />
-          </div>
-          <button id="export-json-btn" class="ghost-btn" type="button" title="Download curated bilateral dataset">Export JSON</button>
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
-            <span id="theme-icon">Dark</span>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle light/dark theme">
+            <span id="theme-icon">Light</span>
           </button>
         </div>
       </div>
@@ -63,15 +55,24 @@
     </section>
 
     <main class="workspace">
-      <!-- Left Rail: Region Filter + Global Country List -->
+      <!-- Left Rail: Improved Alphabetical Country Search & Directory -->
       <aside class="left-rail">
-        <div class="panel">
+        <div class="panel directory-panel">
           <div class="panel-header">
             <div>
               <h2>Global Directory</h2>
-              <p class="panel-sub">Select any country in the world</p>
+              <p class="panel-sub">Alphabetical A–Z &bull; Click any country</p>
             </div>
             <span id="partner-count" class="count-tag">0</span>
+          </div>
+
+          <div class="directory-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input id="search-input" type="search" placeholder="Search country, capital, code..." autocomplete="off" aria-label="Search countries" />
+            <button id="clear-search-btn" class="clear-btn" type="button" aria-label="Clear search" hidden>&times;</button>
           </div>
 
           <div id="region-filters" class="region-chips" role="group" aria-label="Filter by region">
@@ -83,6 +84,8 @@
             <button class="filter-pill" data-region="Americas" type="button">Americas</button>
             <button class="filter-pill" data-region="Oceania" type="button">Oceania</button>
           </div>
+
+          <div id="alpha-index" class="alpha-index" aria-label="Jump to starting letter"></div>
 
           <div id="country-list" class="country-list" role="tablist" aria-label="World countries">
             <p class="empty-state">Loading global directory...</p>
@@ -131,7 +134,6 @@
 
           <p id="country-summary" class="hero-summary"></p>
 
-          <!-- World Stats Strip (for EVERY country) -->
           <div class="stat-grid">
             <div class="stat-cell">
               <span class="stat-label" id="stat-1-label">Capital</span>
@@ -161,7 +163,7 @@
           </div>
         </article>
 
-        <!-- Curated Bilateral Section (Shown when a curated dossier exists) -->
+        <!-- Curated Bilateral Section -->
         <div id="curated-section" class="curated-section" hidden>
           <div class="split-grid">
             <article class="panel">
@@ -213,12 +215,10 @@
         <article id="uncurated-section" class="panel" hidden>
           <div class="panel-header">
             <div>
-              <h3>No Curated Bangladesh Dossier Yet</h3>
-              <p class="panel-sub">This country already has its live global profile. You can add its bilateral trade data, projects, and timeline to <code>countries.json</code> anytime.</p>
+              <h3>Global Profile Only</h3>
+              <p class="panel-sub">A full Bangladesh bilateral dossier (trade trends, projects, and diplomatic timeline) has not been published for this country yet.</p>
             </div>
-            <button id="copy-template-btn" class="ghost-btn" type="button">Copy JSON Template</button>
           </div>
-          <pre id="template-preview" class="code-preview"></pre>
         </article>
 
         <!-- Curated Comparison Matrix -->
@@ -248,7 +248,7 @@
     </main>
 
     <footer class="footer">
-      <p>Global country profiles powered by <strong>REST Countries</strong> &amp; <strong>world-atlas TopoJSON</strong>. Curated bilateral trade desks live in <code>countries.json</code> (indicative FY24 placeholders—replace with verified Bangladesh Bank / EPB / UN Comtrade figures before publishing).</p>
+      <p>Global country profiles powered by <strong>REST Countries</strong> &amp; <strong>world-atlas TopoJSON</strong>. Curated bilateral trade desks use indicative FY24 placeholders for research &amp; portfolio presentation.</p>
     </footer>
   </div>
 

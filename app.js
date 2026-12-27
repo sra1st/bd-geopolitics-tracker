@@ -7,6 +7,7 @@ const state = {
   worldByNumeric: new Map(),
   selectedNumeric: "392",
   regionFilter: "ALL",
+  letterFilter: null,
   searchQuery: "",
   chartType: "bar",
   projectStatus: "ALL",
@@ -17,7 +18,6 @@ const state = {
 async function init() {
   bindControls();
 
-  // 1. Load curated Bangladesh bilateral dossiers
   const curatedRes = await fetch("countries.json");
   state.curated = await curatedRes.json();
   state.curated.forEach((c) => {
@@ -25,11 +25,11 @@ async function init() {
     state.curatedByNumeric.set(num, c);
   });
 
-  // 2. Load ALL countries in the world via REST Countries API (with fallback)
   await loadWorldDirectory();
 
   updateKPIs();
   renderMatrix();
+  renderAlphaIndex();
   renderSidebar();
   await renderWorldMap();
 
@@ -90,20 +90,22 @@ async function loadWorldDirectory() {
         })
         .sort((a, b) => a.name.localeCompare(b.name));
     } catch (e2) {
-      state.world = state.curated.map((c) => ({
-        isoNumeric: String(c.isoNumeric).padStart(3, "0"),
-        id: c.id,
-        name: c.name,
-        officialName: c.name,
-        region: c.region || "Asia",
-        subregion: c.subregion || c.region || "",
-        capital: "—",
-        population: null,
-        area: null,
-        flag: "",
-        currency: "—",
-        languages: "—"
-      }));
+      state.world = state.curated
+        .map((c) => ({
+          isoNumeric: String(c.isoNumeric).padStart(3, "0"),
+          id: c.id,
+          name: c.name,
+          officialName: c.name,
+          region: c.region || "Asia",
+          subregion: c.subregion || c.region || "",
+          capital: "—",
+          population: null,
+          area: null,
+          flag: "",
+          currency: "—",
+          languages: "—"
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
     }
   }
 
@@ -111,17 +113,33 @@ async function loadWorldDirectory() {
 }
 
 function bindControls() {
-  document.getElementById("search-input").addEventListener("input", (e) => {
+  const searchInput = document.getElementById("search-input");
+  const clearBtn = document.getElementById("clear-search-btn");
+
+  searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value.trim().toLowerCase();
+    clearBtn.hidden = !e.target.value;
+    if (state.searchQuery) state.letterFilter = null;
+    renderAlphaIndex();
     renderSidebar();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    state.searchQuery = "";
+    clearBtn.hidden = true;
+    renderSidebar();
+    searchInput.focus();
   });
 
   document.querySelectorAll("#region-filters .filter-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.regionFilter = btn.dataset.region;
+      state.letterFilter = null;
       document.querySelectorAll("#region-filters .filter-pill").forEach((b) =>
         b.classList.toggle("active", b === btn)
       );
+      renderAlphaIndex();
       renderSidebar();
     });
   });
@@ -146,35 +164,21 @@ function bindControls() {
     if (curated) renderChart(curated);
   });
 
+  // Default UI is dark mode; button toggles to Light and back to Dark
   document.getElementById("theme-toggle").addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const toggleBtn = document.getElementById("theme-toggle");
     if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
       document.getElementById("theme-icon").textContent = "Dark";
+      toggleBtn.setAttribute("aria-label", "Switch to dark mode");
     } else {
       document.documentElement.setAttribute("data-theme", "dark");
       document.getElementById("theme-icon").textContent = "Light";
+      toggleBtn.setAttribute("aria-label", "Switch to light mode");
     }
     const curated = state.curatedByNumeric.get(state.selectedNumeric);
     if (curated) renderChart(curated);
-  });
-
-  document.getElementById("export-json-btn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state.curated, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "countries.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById("copy-template-btn").addEventListener("click", async () => {
-    const text = document.getElementById("template-preview").textContent;
-    await navigator.clipboard.writeText(text);
-    const btn = document.getElementById("copy-template-btn");
-    btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy JSON Template"), 1600);
   });
 }
 
@@ -190,18 +194,54 @@ function updateKPIs() {
   document.getElementById("kpi-projects").textContent = String(totalProjects);
 }
 
-function getFilteredWorld() {
-  const q = state.searchQuery;
+function getBaseRegionWorld() {
   return state.world.filter((c) => {
     const isCurated = state.curatedByNumeric.has(c.isoNumeric);
     if (state.regionFilter === "CURATED" && !isCurated) return false;
     if (state.regionFilter !== "ALL" && state.regionFilter !== "CURATED" && c.region !== state.regionFilter) {
       return false;
     }
-    if (!q) return true;
-    const hay = `${c.name} ${c.id} ${c.region} ${c.subregion} ${c.capital}`.toLowerCase();
-    return hay.includes(q);
+    return true;
   });
+}
+
+function renderAlphaIndex() {
+  const alphaWrap = document.getElementById("alpha-index");
+  const available = new Set(
+    getBaseRegionWorld().map((c) => c.name.trim().charAt(0).toUpperCase())
+  );
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  alphaWrap.innerHTML = letters.map((ltr) => {
+    const hasItems = available.has(ltr);
+    const active = state.letterFilter === ltr;
+    return `<button class="alpha-btn ${active ? "active" : ""}" data-letter="${ltr}" type="button" ${hasItems ? "" : "disabled"}>${ltr}</button>`;
+  }).join("");
+
+  alphaWrap.querySelectorAll(".alpha-btn:not(:disabled)").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ltr = btn.dataset.letter;
+      state.letterFilter = state.letterFilter === ltr ? null : ltr;
+      renderAlphaIndex();
+      renderSidebar();
+      if (state.letterFilter) {
+        document.getElementById("country-list").scrollTop = 0;
+      }
+    });
+  });
+}
+
+function getFilteredWorld() {
+  const q = state.searchQuery;
+  return getBaseRegionWorld()
+    .filter((c) => {
+      if (state.letterFilter && c.name.trim().charAt(0).toUpperCase() !== state.letterFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const hay = `${c.name} ${c.id} ${c.region} ${c.subregion} ${c.capital}`.toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function renderSidebar() {
@@ -214,9 +254,16 @@ function renderSidebar() {
     return;
   }
 
-  list.innerHTML = filtered.map((c) => {
+  let currentLetter = "";
+  const html = [];
+  filtered.forEach((c) => {
+    const firstLetter = c.name.trim().charAt(0).toUpperCase();
+    if (firstLetter !== currentLetter) {
+      currentLetter = firstLetter;
+      html.push(`<div class="letter-heading">${currentLetter}</div>`);
+    }
     const isCurated = state.curatedByNumeric.has(c.isoNumeric);
-    return `
+    html.push(`
       <button class="country-card ${c.isoNumeric === state.selectedNumeric ? "active" : ""}" data-num="${c.isoNumeric}" type="button">
         <div class="country-card-left">
           ${c.flag ? `<img class="mini-flag" src="${c.flag}" alt="" loading="lazy" />` : ""}
@@ -227,9 +274,10 @@ function renderSidebar() {
         </div>
         ${isCurated ? `<span class="curated-dot" title="Curated Bangladesh Dossier"></span>` : `<span class="country-card-meta">${c.id}</span>`}
       </button>
-    `;
-  }).join("");
+    `);
+  });
 
+  list.innerHTML = html.join("");
   list.querySelectorAll(".country-card").forEach((btn) => {
     btn.addEventListener("click", () => selectCountry(btn.dataset.num));
   });
@@ -304,7 +352,7 @@ function selectCountry(isoNumeric) {
     document.getElementById("country-summary").textContent =
       num === BD_NUMERIC
         ? "Bangladesh is the anchor hub of this observatory. Click any other country on the map or in the Global Directory to inspect its profile or curated bilateral dossier."
-        : `Live global profile for ${displayName}. Use the template below to add verified Bangladesh–${displayName} bilateral trade figures, projects, and diplomatic milestones into countries.json.`;
+        : `Global profile overview for ${displayName}. Select one of the highlighted curated desks on the map or under Curated Desks to explore bilateral trade charts, projects, and diplomatic timelines.`;
 
     document.getElementById("stat-1-label").textContent = "Capital";
     document.getElementById("stat-1-value").textContent = worldInfo?.capital || "—";
@@ -326,31 +374,6 @@ function selectCountry(isoNumeric) {
 
     curatedSection.hidden = true;
     uncuratedSection.hidden = num === BD_NUMERIC;
-
-    const templateObj = {
-      id: code,
-      name: displayName,
-      isoNumeric: num,
-      region: worldInfo?.region || "Other",
-      subregion: worldInfo?.subregion || "",
-      status: "Bilateral Partner",
-      relationsSince: 1972,
-      tradeVolume: "$0.0B (FY24 est.)",
-      tradeBalance: "$0.0B",
-      odaCommitment: "TBD",
-      topExport: "RMG, ...",
-      topImport: "...",
-      summary: `Add a concise policy overview of Bangladesh–${displayName} ties.`,
-      sources: ["Bangladesh Bank", "EPB", "MoFA Bangladesh"],
-      tradeTrend: {
-        labels: ["2020", "2021", "2022", "2023", "2024"],
-        exports: [0, 0, 0, 0, 0],
-        imports: [0, 0, 0, 0, 0]
-      },
-      projects: [],
-      timeline: []
-    };
-    document.getElementById("template-preview").textContent = JSON.stringify(templateObj, null, 2);
   }
 }
 
