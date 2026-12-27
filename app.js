@@ -39,7 +39,7 @@ async function init() {
 async function loadWorldDirectory() {
   try {
     const res = await fetch(
-      "https://restcountries.com/v3.1/all?fields=name,cca3,ccn3,region,subregion,capital,population,area,flags,currencies,languages"
+      "https://restcountries.com/v3.1/all?fields=name,cca3,ccn3,region,subregion,capital,population,flags,currencies,languages"
     );
     const data = await res.json();
     state.world = data
