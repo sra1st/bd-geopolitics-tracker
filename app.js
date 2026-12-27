@@ -41,7 +41,10 @@ async function loadWorldDirectory() {
     const res = await fetch(
       "https://restcountries.com/v3.1/all?fields=name,cca3,ccn3,region,subregion,capital,population,flags,currencies,languages"
     );
+    if (!res.ok) throw new Error(`REST Countries HTTP ${res.status}`);
     const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("Empty payload");
+
     state.world = data
       .filter((c) => c.ccn3 && c.name?.common)
       .map((c) => ({
@@ -53,28 +56,55 @@ async function loadWorldDirectory() {
         subregion: c.subregion || c.region || "Global",
         capital: (c.capital && c.capital[0]) || "—",
         population: typeof c.population === "number" ? c.population : null,
-        area: typeof c.area === "number" ? c.area : null,
+        area: null,
         flag: c.flags?.svg || c.flags?.png || "",
         currency: c.currencies ? Object.values(c.currencies).map((cur) => `${cur.name} (${cur.symbol || ""})`.trim()).slice(0, 2).join(", ") : "—",
         languages: c.languages ? Object.values(c.languages).slice(0, 3).join(", ") : "—"
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   } catch (err) {
-    // Offline fallback: use curated dossiers only
-    state.world = state.curated.map((c) => ({
-      isoNumeric: String(c.isoNumeric).padStart(3, "0"),
-      id: c.id,
-      name: c.name,
-      officialName: c.name,
-      region: c.region || "Asia",
-      subregion: c.subregion || c.region || "",
-      capital: "—",
-      population: null,
-      area: null,
-      flag: "",
-      currency: "—",
-      languages: "—"
-    }));
+    console.warn("REST Countries unavailable, loading from world-atlas:", err);
+    try {
+      const topoRes = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      const topo = await topoRes.json();
+      const features = topojson.feature(topo, topo.objects.countries).features;
+      state.world = features
+        .filter((f) => f.id && f.properties?.name)
+        .map((f) => {
+          const num = String(f.id).padStart(3, "0");
+          const cur = state.curatedByNumeric.get(num);
+          return {
+            isoNumeric: num,
+            id: cur?.id || num,
+            name: cur?.name || f.properties.name,
+            officialName: f.properties.name,
+            region: cur?.region || "Global",
+            subregion: cur?.subregion || "World Atlas",
+            capital: "—",
+            population: null,
+            area: null,
+            flag: "",
+            currency: "—",
+            languages: "—"
+          };
+        })
+        .sort((a, b) => a.name.localeCompare(b.name));
+    } catch (e2) {
+      state.world = state.curated.map((c) => ({
+        isoNumeric: String(c.isoNumeric).padStart(3, "0"),
+        id: c.id,
+        name: c.name,
+        officialName: c.name,
+        region: c.region || "Asia",
+        subregion: c.subregion || c.region || "",
+        capital: "—",
+        population: null,
+        area: null,
+        flag: "",
+        currency: "—",
+        languages: "—"
+      }));
+    }
   }
 
   state.world.forEach((c) => state.worldByNumeric.set(c.isoNumeric, c));
