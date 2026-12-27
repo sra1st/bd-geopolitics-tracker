@@ -40,6 +40,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+html, body { height: 100%; }
+
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   background: var(--bg);
@@ -49,7 +51,16 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.app-shell { max-width: 1440px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.app-shell {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-body { flex: 1 0 auto; }
 
 .masthead {
   position: sticky; top: 0; z-index: 30;
@@ -62,6 +73,13 @@ body {
 .masthead-inner {
   max-width: 1440px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+
+.masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
 }
 
 .brand-group { display: flex; align-items: center; gap: 0.85rem; }
@@ -292,7 +310,18 @@ body {
 }
 .about-link:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-.footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+.footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
 .footer-brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink); font-size: 0.9rem; }
 .footer-links { display: flex; align-items: center; gap: 0.5rem; }
 .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
