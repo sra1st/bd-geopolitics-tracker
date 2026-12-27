@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bangladesh Global Monitor — World Bilateral &amp; Country Directory</title>
+  <title>Geopolitics BD</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -16,16 +18,29 @@
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-group">
-          <div class="brand-mark" aria-hidden="true">BD</div>
+          <img class="brand-logo" src="logo.svg" alt="Geopolitics BD logo" width="48" height="48" />
           <div>
-            <div class="eyebrow">Dhaka Geopolitical Observatory &bull; Global Edition</div>
-            <h1>Bangladesh Global Monitor</h1>
+            <div class="eyebrow">Bangladesh Geopolitical Observatory</div>
+            <h1>Bangladesh's International Relations</h1>
           </div>
         </div>
 
         <div class="masthead-controls">
-          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle light/dark theme">
-            <span id="theme-icon">Light</span>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle theme">
+            <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
           </button>
         </div>
       </div>
@@ -55,7 +70,6 @@
     </section>
 
     <main class="workspace">
-      <!-- Left Rail: Improved Alphabetical Country Search & Directory -->
       <aside class="left-rail">
         <div class="panel directory-panel">
           <div class="panel-header">
@@ -93,7 +107,6 @@
         </div>
       </aside>
 
-      <!-- Right Column: Interactive World Map + Active Country Profile -->
       <section class="dossier" aria-live="polite">
         <div class="panel map-panel">
           <div class="panel-header">
@@ -115,7 +128,6 @@
           </div>
         </div>
 
-        <!-- Hero Country Card -->
         <article class="panel hero-panel">
           <div class="hero-top">
             <div class="hero-title-group">
@@ -163,7 +175,6 @@
           </div>
         </article>
 
-        <!-- Curated Bilateral Section -->
         <div id="curated-section" class="curated-section" hidden>
           <div class="split-grid">
             <article class="panel">
@@ -211,7 +222,6 @@
           </article>
         </div>
 
-        <!-- Template Generator for Non-Curated Countries -->
         <article id="uncurated-section" class="panel" hidden>
           <div class="panel-header">
             <div>
@@ -221,7 +231,6 @@
           </div>
         </article>
 
-        <!-- Curated Comparison Matrix -->
         <article class="panel">
           <div class="panel-header">
             <div>
@@ -248,6 +257,10 @@
     </main>
 
     <footer class="footer">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="Geopolitics BD logo" width="24" height="24" />
+        <strong>Geopolitics BD</strong>
+      </div>
       <p>Global country profiles powered by <strong>REST Countries</strong> &amp; <strong>world-atlas TopoJSON</strong>. Curated bilateral trade desks use indicative FY24 placeholders for research &amp; portfolio presentation.</p>
     </footer>
   </div>

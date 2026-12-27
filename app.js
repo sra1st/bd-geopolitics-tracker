@@ -164,17 +164,14 @@ function bindControls() {
     if (curated) renderChart(curated);
   });
 
-  // Default UI is dark mode; button toggles to Light and back to Dark
   document.getElementById("theme-toggle").addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const toggleBtn = document.getElementById("theme-toggle");
     if (isDark) {
       document.documentElement.setAttribute("data-theme", "light");
-      document.getElementById("theme-icon").textContent = "Dark";
       toggleBtn.setAttribute("aria-label", "Switch to dark mode");
     } else {
       document.documentElement.setAttribute("data-theme", "dark");
-      document.getElementById("theme-icon").textContent = "Light";
       toggleBtn.setAttribute("aria-label", "Switch to light mode");
     }
     const curated = state.curatedByNumeric.get(state.selectedNumeric);
@@ -230,18 +227,40 @@ function renderAlphaIndex() {
   });
 }
 
+function scoreMatch(c, q) {
+  const name = c.name.toLowerCase();
+  const code = (c.id || "").toLowerCase();
+  const capital = (c.capital || "").toLowerCase();
+  const region = (c.region || "").toLowerCase();
+  const subregion = (c.subregion || "").toLowerCase();
+
+  if (name === q || code === q) return 0;
+  if (name.startsWith(q)) return 1;
+  if (name.split(/\s+/).some((word) => word.startsWith(q))) return 2;
+  if (capital.startsWith(q) || code.startsWith(q)) return 3;
+  if (name.includes(q)) return 4;
+  if (capital.includes(q) || region.includes(q) || subregion.includes(q)) return 5;
+  return 99;
+}
+
 function getFilteredWorld() {
   const q = state.searchQuery;
-  return getBaseRegionWorld()
-    .filter((c) => {
-      if (state.letterFilter && c.name.trim().charAt(0).toUpperCase() !== state.letterFilter) {
-        return false;
-      }
-      if (!q) return true;
-      const hay = `${c.name} ${c.id} ${c.region} ${c.subregion} ${c.capital}`.toLowerCase();
-      return hay.includes(q);
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const base = getBaseRegionWorld().filter((c) => {
+    if (state.letterFilter && c.name.trim().charAt(0).toUpperCase() !== state.letterFilter) {
+      return false;
+    }
+    return true;
+  });
+
+  if (!q) {
+    return base.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  return base
+    .map((c) => ({ c, score: scoreMatch(c, q) }))
+    .filter((item) => item.score < 99)
+    .sort((a, b) => a.score - b.score || a.c.name.localeCompare(b.c.name))
+    .map((item) => item.c);
 }
 
 function renderSidebar() {
@@ -254,13 +273,16 @@ function renderSidebar() {
     return;
   }
 
+  const useLetterGroups = !state.searchQuery;
   let currentLetter = "";
   const html = [];
   filtered.forEach((c) => {
-    const firstLetter = c.name.trim().charAt(0).toUpperCase();
-    if (firstLetter !== currentLetter) {
-      currentLetter = firstLetter;
-      html.push(`<div class="letter-heading">${currentLetter}</div>`);
+    if (useLetterGroups) {
+      const firstLetter = c.name.trim().charAt(0).toUpperCase();
+      if (firstLetter !== currentLetter) {
+        currentLetter = firstLetter;
+        html.push(`<div class="letter-heading">${currentLetter}</div>`);
+      }
     }
     const isCurated = state.curatedByNumeric.has(c.isoNumeric);
     html.push(`
@@ -351,7 +373,7 @@ function selectCountry(isoNumeric) {
     document.getElementById("country-status").textContent = num === BD_NUMERIC ? "Anchor State" : "Global Profile";
     document.getElementById("country-summary").textContent =
       num === BD_NUMERIC
-        ? "Bangladesh is the anchor hub of this observatory. Click any other country on the map or in the Global Directory to inspect its profile or curated bilateral dossier."
+        ? "Bangladesh is the anchor hub of Geopolitics BD. Click any other country on the map or in the Global Directory to inspect its profile or curated bilateral dossier."
         : `Global profile overview for ${displayName}. Select one of the highlighted curated desks on the map or under Curated Desks to explore bilateral trade charts, projects, and diplomatic timelines.`;
 
     document.getElementById("stat-1-label").textContent = "Capital";
