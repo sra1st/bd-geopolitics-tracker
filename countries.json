@@ -1,0 +1,391 @@
+[
+  {
+    "id": "JPN",
+    "name": "Japan",
+    "isoNumeric": "392",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "status": "Strategic Partnership",
+    "relationsSince": 1972,
+    "tradeVolume": "$3.2B (FY24 est.)",
+    "tradeBalance": "-$0.6B",
+    "odaCommitment": "Major ODA Partner",
+    "topExport": "RMG, Leather Goods, Footwear",
+    "topImport": "Machinery, Vehicles, Steel",
+    "summary": "A core development and connectivity partner focused on deep-sea port infrastructure, urban transit, energy security, and a free and open Indo-Pacific.",
+    "sources": [
+      "Bangladesh Bank",
+      "JICA",
+      "MoFA Bangladesh"
+    ],
+    "tradeTrend": {
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "exports": [
+        1.1,
+        1.2,
+        1.4,
+        1.9,
+        1.3
+      ],
+      "imports": [
+        1.6,
+        1.8,
+        2.1,
+        1.9,
+        1.9
+      ]
+    },
+    "projects": [
+      {
+        "name": "Matarbari Deep Sea Port",
+        "sector": "Maritime",
+        "status": "Ongoing",
+        "note": "Coastal shipping & logistics hub"
+      },
+      {
+        "name": "Dhaka Metro Rail (MRT-6)",
+        "sector": "Transit",
+        "status": "Operational",
+        "note": "Urban mass rapid transit"
+      },
+      {
+        "name": "Jamuna Railway Bridge",
+        "sector": "Connectivity",
+        "status": "Operational",
+        "note": "East-west rail corridor"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-04",
+        "category": "Diplomacy",
+        "event": "Bilateral ties elevated to Strategic Partnership during official summit."
+      },
+      {
+        "date": "2022-12",
+        "category": "Infrastructure",
+        "event": "First phase of MRT-6 inaugurated in Dhaka."
+      },
+      {
+        "date": "2020-09",
+        "category": "Trade",
+        "event": "Joint economic & investment dialogue expanded industrial zones."
+      }
+    ]
+  },
+  {
+    "id": "IND",
+    "name": "India",
+    "isoNumeric": "356",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "status": "Comprehensive Partnership",
+    "relationsSince": 1971,
+    "tradeVolume": "$11.0B (FY24 est.)",
+    "tradeBalance": "-$7.8B",
+    "odaCommitment": "Lines of Credit (LoC)",
+    "topExport": "RMG, Jute Goods, Processed Foods",
+    "topImport": "Cotton, Fuel, Machinery, Yarn",
+    "summary": "Bangladesh's largest immediate neighbor, with deep ties spanning overland transit, power grid integration, Lines of Credit, and transboundary river diplomacy.",
+    "sources": [
+      "Export Promotion Bureau",
+      "MEA India",
+      "World Bank WITS"
+    ],
+    "tradeTrend": {
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "exports": [
+        1.1,
+        1.3,
+        2.0,
+        2.1,
+        1.6
+      ],
+      "imports": [
+        6.5,
+        8.6,
+        13.7,
+        9.5,
+        9.4
+      ]
+    },
+    "projects": [
+      {
+        "name": "Akhaura\u2013Agartala Rail Link",
+        "sector": "Connectivity",
+        "status": "Operational",
+        "note": "Cross-border Northeast link"
+      },
+      {
+        "name": "India\u2013Bangladesh Friendship Pipeline",
+        "sector": "Energy",
+        "status": "Operational",
+        "note": "High-speed diesel transfer"
+      },
+      {
+        "name": "Maitree Super Thermal",
+        "sector": "Energy",
+        "status": "Operational",
+        "note": "Cross-border power cooperation"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-11",
+        "category": "Connectivity",
+        "event": "Akhaura\u2013Agartala cross-border rail link inaugurated."
+      },
+      {
+        "date": "2023-03",
+        "category": "Energy",
+        "event": "India\u2013Bangladesh Friendship diesel pipeline launched."
+      },
+      {
+        "date": "2022-09",
+        "category": "Diplomacy",
+        "event": "Interim water-sharing agreement framework discussed for Kushiyara."
+      }
+    ]
+  },
+  {
+    "id": "CHN",
+    "name": "China",
+    "isoNumeric": "156",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "status": "Comprehensive Strategic Cooperative Partnership",
+    "relationsSince": 1975,
+    "tradeVolume": "$17.5B (FY24 est.)",
+    "tradeBalance": "-$16.1B",
+    "odaCommitment": "Concessional & Commercial Loans",
+    "topExport": "RMG, Leather, Seafood, Jute",
+    "topImport": "Textiles, Machinery, Electronics, Steel",
+    "summary": "Bangladesh's largest single source of imports and a major EPC contractor and financier across transport corridors, bridges, and industrial infrastructure.",
+    "sources": [
+      "Bangladesh Bank",
+      "UN Comtrade",
+      "BIISS"
+    ],
+    "tradeTrend": {
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "exports": [
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ],
+      "imports": [
+        11.5,
+        13.0,
+        19.3,
+        18.6,
+        16.8
+      ]
+    },
+    "projects": [
+      {
+        "name": "Karnaphuli Tunnel",
+        "sector": "Transit",
+        "status": "Operational",
+        "note": "First underwater road tunnel in South Asia"
+      },
+      {
+        "name": "Padma Bridge Rail Link",
+        "sector": "Connectivity",
+        "status": "Operational",
+        "note": "Southern rail integration"
+      },
+      {
+        "name": "Dasherkandi Sewage Plant",
+        "sector": "Infrastructure",
+        "status": "Operational",
+        "note": "Urban sanitation upgrade"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-07",
+        "category": "Diplomacy",
+        "event": "Relations elevated to Comprehensive Strategic Cooperative Partnership."
+      },
+      {
+        "date": "2023-10",
+        "category": "Infrastructure",
+        "event": "Karnaphuli underwater tunnel inaugurated in Chattogram."
+      },
+      {
+        "date": "2021-10",
+        "category": "Trade",
+        "event": "Duty-free tariff treatment expanded for Bangladeshi export lines."
+      }
+    ]
+  },
+  {
+    "id": "USA",
+    "name": "United States",
+    "isoNumeric": "840",
+    "region": "Americas",
+    "subregion": "North America",
+    "status": "Partnership Dialogue",
+    "relationsSince": 1972,
+    "tradeVolume": "$10.6B (FY24 est.)",
+    "tradeBalance": "+$5.8B",
+    "odaCommitment": "Development & Humanitarian Grants",
+    "topExport": "Woven & Knit RMG, Footwear, Caps",
+    "topImport": "Soybeans, Cotton, Aircraft, Scrap Metal",
+    "summary": "Bangladesh's top single-country export destination, anchored by apparel supply chains, maritime security cooperation, labor standards dialogue, and Rohingya humanitarian aid.",
+    "sources": [
+      "USITC",
+      "EPB Bangladesh",
+      "State Dept"
+    ],
+    "tradeTrend": {
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "exports": [
+        5.9,
+        7.2,
+        9.7,
+        8.3,
+        8.2
+      ],
+      "imports": [
+        2.1,
+        2.5,
+        3.0,
+        2.5,
+        2.4
+      ]
+    },
+    "projects": [
+      {
+        "name": "Cox's Bazar Humanitarian Aid",
+        "sector": "Diplomacy",
+        "status": "Ongoing",
+        "note": "Refugee response & host community support"
+      },
+      {
+        "name": "Maritime Domain Awareness",
+        "sector": "Defense",
+        "status": "Ongoing",
+        "note": "Coast Guard training & patrol vessels"
+      },
+      {
+        "name": "Climate Adaptation Grants",
+        "sector": "Infrastructure",
+        "status": "Ongoing",
+        "note": "Resilient agriculture & delta systems"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-09",
+        "category": "Diplomacy",
+        "event": "High-level engagements in Dhaka focused on governance, reform, and trade."
+      },
+      {
+        "date": "2023-05",
+        "category": "Defense",
+        "event": "US\u2013Bangladesh bilateral defense talks emphasized Bay of Bengal security."
+      },
+      {
+        "date": "2022-04",
+        "category": "Trade",
+        "event": "TICFA discussions reviewed supply-chain resilience and customs."
+      }
+    ]
+  },
+  {
+    "id": "MMR",
+    "name": "Myanmar",
+    "isoNumeric": "104",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "status": "Border & Humanitarian Engagement",
+    "relationsSince": 1972,
+    "tradeVolume": "$0.3B (FY24 est.)",
+    "tradeBalance": "-$0.2B",
+    "odaCommitment": "Border Trade & UN Channels",
+    "topExport": "Processed Foods, Cement, Pharmaceuticals",
+    "topImport": "Timber, Ginger, Agricultural Goods",
+    "summary": "A neighboring Southeast Asian state where bilateral policy is heavily shaped by the Rohingya displacement crisis, Naf River border security, and BIMSTEC regionalism.",
+    "sources": [
+      "MoFA Bangladesh",
+      "UNHCR",
+      "BIMSTEC"
+    ],
+    "tradeTrend": {
+      "labels": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "exports": [
+        0.04,
+        0.05,
+        0.06,
+        0.05,
+        0.04
+      ],
+      "imports": [
+        0.18,
+        0.21,
+        0.26,
+        0.24,
+        0.22
+      ]
+    },
+    "projects": [
+      {
+        "name": "Teknaf\u2013Sittwe Maritime Link",
+        "sector": "Connectivity",
+        "status": "Paused",
+        "note": "Affected by Rakhine conflict dynamics"
+      },
+      {
+        "name": "Bhasan Char Relocation Support",
+        "sector": "Diplomacy",
+        "status": "Ongoing",
+        "note": "Temporary shelter & livelihoods"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-06",
+        "category": "Defense",
+        "event": "Border Guard Bangladesh heightened patrols along Rakhine frontier."
+      },
+      {
+        "date": "2023-05",
+        "category": "Diplomacy",
+        "event": "Pilot repatriation talks stalled amid ongoing internal conflict."
+      }
+    ]
+  }
+]

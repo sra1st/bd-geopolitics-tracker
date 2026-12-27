@@ -1,0 +1,510 @@
+const BD_NUMERIC = "050";
+
+const state = {
+  curated: [],
+  curatedByNumeric: new Map(),
+  world: [],
+  worldByNumeric: new Map(),
+  selectedNumeric: "392",
+  regionFilter: "ALL",
+  searchQuery: "",
+  chartType: "bar",
+  projectStatus: "ALL",
+  timelineCategory: "ALL",
+  chartInstance: null
+};
+
+async function init() {
+  bindControls();
+
+  // 1. Load curated Bangladesh bilateral dossiers
+  const curatedRes = await fetch("countries.json");
+  state.curated = await curatedRes.json();
+  state.curated.forEach((c) => {
+    const num = String(c.isoNumeric).padStart(3, "0");
+    state.curatedByNumeric.set(num, c);
+  });
+
+  // 2. Load ALL countries in the world via REST Countries API (with fallback)
+  await loadWorldDirectory();
+
+  updateKPIs();
+  renderMatrix();
+  renderSidebar();
+  await renderWorldMap();
+
+  selectCountry(state.selectedNumeric);
+}
+
+async function loadWorldDirectory() {
+  try {
+    const res = await fetch(
+      "https://restcountries.com/v3.1/all?fields=name,cca3,ccn3,region,subregion,capital,population,area,flags,currencies,languages"
+    );
+    const data = await res.json();
+    state.world = data
+      .filter((c) => c.ccn3 && c.name?.common)
+      .map((c) => ({
+        isoNumeric: String(c.ccn3).padStart(3, "0"),
+        id: c.cca3 || "",
+        name: c.name.common,
+        officialName: c.name.official || c.name.common,
+        region: c.region || "Other",
+        subregion: c.subregion || c.region || "Global",
+        capital: (c.capital && c.capital[0]) || "—",
+        population: typeof c.population === "number" ? c.population : null,
+        area: typeof c.area === "number" ? c.area : null,
+        flag: c.flags?.svg || c.flags?.png || "",
+        currency: c.currencies ? Object.values(c.currencies).map((cur) => `${cur.name} (${cur.symbol || ""})`.trim()).slice(0, 2).join(", ") : "—",
+        languages: c.languages ? Object.values(c.languages).slice(0, 3).join(", ") : "—"
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } catch (err) {
+    // Offline fallback: use curated dossiers only
+    state.world = state.curated.map((c) => ({
+      isoNumeric: String(c.isoNumeric).padStart(3, "0"),
+      id: c.id,
+      name: c.name,
+      officialName: c.name,
+      region: c.region || "Asia",
+      subregion: c.subregion || c.region || "",
+      capital: "—",
+      population: null,
+      area: null,
+      flag: "",
+      currency: "—",
+      languages: "—"
+    }));
+  }
+
+  state.world.forEach((c) => state.worldByNumeric.set(c.isoNumeric, c));
+}
+
+function bindControls() {
+  document.getElementById("search-input").addEventListener("input", (e) => {
+    state.searchQuery = e.target.value.trim().toLowerCase();
+    renderSidebar();
+  });
+
+  document.querySelectorAll("#region-filters .filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.regionFilter = btn.dataset.region;
+      document.querySelectorAll("#region-filters .filter-pill").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderSidebar();
+    });
+  });
+
+  document.getElementById("project-filter").addEventListener("change", (e) => {
+    state.projectStatus = e.target.value;
+    const curated = state.curatedByNumeric.get(state.selectedNumeric);
+    if (curated) renderProjects(curated);
+  });
+
+  document.getElementById("chart-bar-btn").addEventListener("click", () => {
+    state.chartType = "bar";
+    syncChartButtons();
+    const curated = state.curatedByNumeric.get(state.selectedNumeric);
+    if (curated) renderChart(curated);
+  });
+
+  document.getElementById("chart-line-btn").addEventListener("click", () => {
+    state.chartType = "line";
+    syncChartButtons();
+    const curated = state.curatedByNumeric.get(state.selectedNumeric);
+    if (curated) renderChart(curated);
+  });
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      document.getElementById("theme-icon").textContent = "Dark";
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("theme-icon").textContent = "Light";
+    }
+    const curated = state.curatedByNumeric.get(state.selectedNumeric);
+    if (curated) renderChart(curated);
+  });
+
+  document.getElementById("export-json-btn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state.curated, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "countries.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("copy-template-btn").addEventListener("click", async () => {
+    const text = document.getElementById("template-preview").textContent;
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copy-template-btn");
+    btn.textContent = "Copied!";
+    setTimeout(() => (btn.textContent = "Copy JSON Template"), 1600);
+  });
+}
+
+function syncChartButtons() {
+  document.getElementById("chart-bar-btn").classList.toggle("active", state.chartType === "bar");
+  document.getElementById("chart-line-btn").classList.toggle("active", state.chartType === "line");
+}
+
+function updateKPIs() {
+  const totalProjects = state.curated.reduce((sum, c) => sum + c.projects.length, 0);
+  document.getElementById("kpi-total-world").textContent = String(state.world.length);
+  document.getElementById("kpi-curated").textContent = String(state.curated.length);
+  document.getElementById("kpi-projects").textContent = String(totalProjects);
+}
+
+function getFilteredWorld() {
+  const q = state.searchQuery;
+  return state.world.filter((c) => {
+    const isCurated = state.curatedByNumeric.has(c.isoNumeric);
+    if (state.regionFilter === "CURATED" && !isCurated) return false;
+    if (state.regionFilter !== "ALL" && state.regionFilter !== "CURATED" && c.region !== state.regionFilter) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = `${c.name} ${c.id} ${c.region} ${c.subregion} ${c.capital}`.toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderSidebar() {
+  const filtered = getFilteredWorld();
+  const list = document.getElementById("country-list");
+  document.getElementById("partner-count").textContent = String(filtered.length);
+
+  if (!filtered.length) {
+    list.innerHTML = `<p class="empty-state">No countries match your filter.</p>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((c) => {
+    const isCurated = state.curatedByNumeric.has(c.isoNumeric);
+    return `
+      <button class="country-card ${c.isoNumeric === state.selectedNumeric ? "active" : ""}" data-num="${c.isoNumeric}" type="button">
+        <div class="country-card-left">
+          ${c.flag ? `<img class="mini-flag" src="${c.flag}" alt="" loading="lazy" />` : ""}
+          <div style="min-width:0">
+            <div class="country-card-name">${c.name}</div>
+            <div class="country-card-meta">${c.subregion || c.region}</div>
+          </div>
+        </div>
+        ${isCurated ? `<span class="curated-dot" title="Curated Bangladesh Dossier"></span>` : `<span class="country-card-meta">${c.id}</span>`}
+      </button>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".country-card").forEach((btn) => {
+    btn.addEventListener("click", () => selectCountry(btn.dataset.num));
+  });
+}
+
+function selectCountry(isoNumeric) {
+  const num = String(isoNumeric).padStart(3, "0");
+  state.selectedNumeric = num;
+  state.timelineCategory = "ALL";
+
+  const worldInfo = state.worldByNumeric.get(num);
+  const curated = state.curatedByNumeric.get(num);
+
+  renderSidebar();
+  syncMapSelection();
+  syncMatrixSelection();
+
+  const flagEl = document.getElementById("country-flag");
+  if (worldInfo?.flag) {
+    flagEl.src = worldInfo.flag;
+    flagEl.alt = `${worldInfo.name} flag`;
+    flagEl.hidden = false;
+  } else {
+    flagEl.hidden = true;
+  }
+
+  const displayName = curated?.name || worldInfo?.name || `Country #${num}`;
+  const code = curated?.id || worldInfo?.id || num;
+  const regionText = curated?.subregion || worldInfo?.subregion || worldInfo?.region || "Global";
+
+  document.getElementById("country-code").textContent = code;
+  document.getElementById("country-region").textContent = regionText;
+  document.getElementById("country-name").textContent = displayName;
+
+  const curatedSection = document.getElementById("curated-section");
+  const uncuratedSection = document.getElementById("uncurated-section");
+
+  if (curated) {
+    document.getElementById("country-since-pill").textContent = `Relations est. ${curated.relationsSince}`;
+    document.getElementById("country-status").textContent = curated.status;
+    document.getElementById("country-summary").textContent = curated.summary;
+
+    document.getElementById("stat-1-label").textContent = "Bilateral Trade";
+    document.getElementById("stat-1-value").textContent = curated.tradeVolume;
+    document.getElementById("stat-1-sub").textContent = `Balance: ${curated.tradeBalance}`;
+
+    document.getElementById("stat-2-label").textContent = "Financing Mechanism";
+    document.getElementById("stat-2-value").textContent = curated.odaCommitment;
+    document.getElementById("stat-2-sub").textContent = "Development framing";
+
+    document.getElementById("stat-3-label").textContent = "Leading Exports";
+    document.getElementById("stat-3-value").textContent = curated.topExport;
+    document.getElementById("stat-3-sub").textContent = "From Bangladesh";
+
+    document.getElementById("stat-4-label").textContent = "Leading Imports";
+    document.getElementById("stat-4-value").textContent = curated.topImport;
+    document.getElementById("stat-4-sub").textContent = "Into Bangladesh";
+
+    document.getElementById("source-tags").innerHTML = (curated.sources || [])
+      .map((s) => `<span class="source-tag">${s}</span>`).join("");
+
+    curatedSection.hidden = false;
+    uncuratedSection.hidden = true;
+
+    renderProjects(curated);
+    renderTimelineFilters(curated);
+    renderTimeline(curated);
+    renderChart(curated);
+  } else {
+    document.getElementById("country-since-pill").textContent = worldInfo?.officialName || "";
+    document.getElementById("country-status").textContent = num === BD_NUMERIC ? "Anchor State" : "Global Profile";
+    document.getElementById("country-summary").textContent =
+      num === BD_NUMERIC
+        ? "Bangladesh is the anchor hub of this observatory. Click any other country on the map or in the Global Directory to inspect its profile or curated bilateral dossier."
+        : `Live global profile for ${displayName}. Use the template below to add verified Bangladesh–${displayName} bilateral trade figures, projects, and diplomatic milestones into countries.json.`;
+
+    document.getElementById("stat-1-label").textContent = "Capital";
+    document.getElementById("stat-1-value").textContent = worldInfo?.capital || "—";
+    document.getElementById("stat-1-sub").textContent = worldInfo?.region || "—";
+
+    document.getElementById("stat-2-label").textContent = "Population";
+    document.getElementById("stat-2-value").textContent = worldInfo?.population ? worldInfo.population.toLocaleString() : "—";
+    document.getElementById("stat-2-sub").textContent = "REST Countries baseline";
+
+    document.getElementById("stat-3-label").textContent = "Currency";
+    document.getElementById("stat-3-value").textContent = worldInfo?.currency || "—";
+    document.getElementById("stat-3-sub").textContent = "Official legal tender";
+
+    document.getElementById("stat-4-label").textContent = "Languages";
+    document.getElementById("stat-4-value").textContent = worldInfo?.languages || "—";
+    document.getElementById("stat-4-sub").textContent = worldInfo?.area ? `${worldInfo.area.toLocaleString()} km²` : "—";
+
+    document.getElementById("source-tags").innerHTML = `<span class="source-tag">REST Countries API</span><span class="source-tag">world-atlas TopoJSON</span>`;
+
+    curatedSection.hidden = true;
+    uncuratedSection.hidden = num === BD_NUMERIC;
+
+    const templateObj = {
+      id: code,
+      name: displayName,
+      isoNumeric: num,
+      region: worldInfo?.region || "Other",
+      subregion: worldInfo?.subregion || "",
+      status: "Bilateral Partner",
+      relationsSince: 1972,
+      tradeVolume: "$0.0B (FY24 est.)",
+      tradeBalance: "$0.0B",
+      odaCommitment: "TBD",
+      topExport: "RMG, ...",
+      topImport: "...",
+      summary: `Add a concise policy overview of Bangladesh–${displayName} ties.`,
+      sources: ["Bangladesh Bank", "EPB", "MoFA Bangladesh"],
+      tradeTrend: {
+        labels: ["2020", "2021", "2022", "2023", "2024"],
+        exports: [0, 0, 0, 0, 0],
+        imports: [0, 0, 0, 0, 0]
+      },
+      projects: [],
+      timeline: []
+    };
+    document.getElementById("template-preview").textContent = JSON.stringify(templateObj, null, 2);
+  }
+}
+
+function renderProjects(country) {
+  const list = document.getElementById("project-list");
+  const items = country.projects.filter((p) =>
+    state.projectStatus === "ALL" ? true : p.status === state.projectStatus
+  );
+  if (!items.length) {
+    list.innerHTML = `<li class="empty-state">No projects in this status filter.</li>`;
+    return;
+  }
+  list.innerHTML = items.map((p) => `
+    <li class="project-item">
+      <div>
+        <div class="project-title">${p.name}</div>
+        <div class="project-meta">${p.sector} &mdash; ${p.note}</div>
+      </div>
+      <span class="status-pill status-${p.status}">${p.status}</span>
+    </li>
+  `).join("");
+}
+
+function renderTimelineFilters(country) {
+  const cats = ["ALL", ...new Set(country.timeline.map((t) => t.category))];
+  const wrap = document.getElementById("category-filters");
+  wrap.innerHTML = cats.map((cat) => `
+    <button class="filter-pill ${cat === state.timelineCategory ? "active" : ""}" data-cat="${cat}" type="button">
+      ${cat === "ALL" ? "All Events" : cat}
+    </button>
+  `).join("");
+  wrap.querySelectorAll(".filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.timelineCategory = btn.dataset.cat;
+      renderTimelineFilters(country);
+      renderTimeline(country);
+    });
+  });
+}
+
+function renderTimeline(country) {
+  const list = document.getElementById("timeline-list");
+  const items = country.timeline.filter((t) =>
+    state.timelineCategory === "ALL" ? true : t.category === state.timelineCategory
+  );
+  list.innerHTML = items.map((t) => `
+    <div class="timeline-item">
+      <div class="timeline-head">
+        <span class="timeline-date">${t.date}</span>
+        <span class="timeline-cat">${t.category}</span>
+      </div>
+      <p class="timeline-text">${t.event}</p>
+    </div>
+  `).join("");
+}
+
+function renderChart(country) {
+  const ctx = document.getElementById("tradeChart").getContext("2d");
+  if (state.chartInstance) state.chartInstance.destroy();
+
+  const styles = getComputedStyle(document.documentElement);
+  const accent = styles.getPropertyValue("--accent").trim();
+  const emerald = styles.getPropertyValue("--emerald").trim();
+  const muted = styles.getPropertyValue("--muted").trim();
+  const line = styles.getPropertyValue("--line").trim();
+  const isLine = state.chartType === "line";
+
+  state.chartInstance = new Chart(ctx, {
+    type: state.chartType,
+    data: {
+      labels: country.tradeTrend.labels,
+      datasets: [
+        {
+          label: "Exports from BD ($B)",
+          data: country.tradeTrend.exports,
+          backgroundColor: emerald,
+          borderColor: emerald,
+          borderWidth: 2,
+          tension: 0.3,
+          borderRadius: isLine ? 0 : 6
+        },
+        {
+          label: "Imports to BD ($B)",
+          data: country.tradeTrend.imports,
+          backgroundColor: accent,
+          borderColor: accent,
+          borderWidth: 2,
+          tension: 0.3,
+          borderRadius: isLine ? 0 : 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom", labels: { color: muted, usePointStyle: true } } },
+      scales: {
+        x: { ticks: { color: muted }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { color: muted }, grid: { color: line } }
+      }
+    }
+  });
+}
+
+function renderMatrix() {
+  const tbody = document.getElementById("matrix-body");
+  tbody.innerHTML = state.curated.map((c) => {
+    const num = String(c.isoNumeric).padStart(3, "0");
+    return `
+      <tr data-num="${num}" class="${num === state.selectedNumeric ? "active-row" : ""}">
+        <td>${c.name}</td>
+        <td>${c.subregion || c.region}</td>
+        <td>${c.status}</td>
+        <td class="mono">${c.tradeVolume}</td>
+        <td class="mono">${c.tradeBalance}</td>
+      </tr>
+    `;
+  }).join("");
+  tbody.querySelectorAll("tr").forEach((row) => {
+    row.addEventListener("click", () => selectCountry(row.dataset.num));
+  });
+}
+
+function syncMatrixSelection() {
+  document.querySelectorAll("#matrix-body tr").forEach((row) => {
+    row.classList.toggle("active-row", row.dataset.num === state.selectedNumeric);
+  });
+}
+
+async function renderWorldMap() {
+  const svg = document.getElementById("world-map");
+  const tooltip = document.getElementById("map-tooltip");
+  const container = document.getElementById("map-container");
+
+  try {
+    const res = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+    const topo = await res.json();
+    const countriesGeo = topojson.feature(topo, topo.objects.countries);
+
+    const project = ([lon, lat]) => [((lon + 180) / 360) * 960, ((90 - lat) / 180) * 460];
+    const ringToPath = (ring) => ring.map((pt, i) => {
+      const [x, y] = project(pt);
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ") + " Z";
+    const geomToPath = (geom) => {
+      if (!geom) return "";
+      if (geom.type === "Polygon") return geom.coordinates.map(ringToPath).join(" ");
+      if (geom.type === "MultiPolygon") return geom.coordinates.map((poly) => poly.map(ringToPath).join(" ")).join(" ");
+      return "";
+    };
+
+    svg.innerHTML = countriesGeo.features.map((f) => {
+      const numId = String(f.id || "").padStart(3, "0");
+      const isBD = numId === BD_NUMERIC;
+      const isCurated = state.curatedByNumeric.has(numId);
+      const d = geomToPath(f.geometry);
+      if (!d) return "";
+      const worldName = state.worldByNumeric.get(numId)?.name || f.properties?.name || `Country ${numId}`;
+      const cls = ["country-path", isBD ? "is-bd" : "", isCurated ? "is-curated" : ""].filter(Boolean).join(" ");
+      return `<path class="${cls}" data-num="${numId}" data-label="${worldName}${isCurated ? " • Curated Dossier" : ""}" d="${d}"></path>`;
+    }).join("");
+
+    svg.querySelectorAll(".country-path").forEach((pathEl) => {
+      pathEl.addEventListener("mousemove", (e) => {
+        const rect = container.getBoundingClientRect();
+        tooltip.textContent = pathEl.dataset.label;
+        tooltip.style.left = `${e.clientX - rect.left}px`;
+        tooltip.style.top = `${e.clientY - rect.top}px`;
+        tooltip.hidden = false;
+      });
+      pathEl.addEventListener("mouseleave", () => { tooltip.hidden = true; });
+      pathEl.addEventListener("click", () => selectCountry(pathEl.dataset.num));
+    });
+
+    syncMapSelection();
+  } catch (err) {
+    svg.innerHTML = `<text x="480" y="230" text-anchor="middle" fill="#64748b" font-size="14">Offline mode: map borders require internet access. Use the Global Directory on the left.</text>`;
+  }
+}
+
+function syncMapSelection() {
+  document.querySelectorAll("#world-map .country-path").forEach((el) => {
+    el.classList.toggle("is-selected", el.dataset.num === state.selectedNumeric);
+  });
+}
+
+init();
