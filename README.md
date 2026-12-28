@@ -74,8 +74,6 @@ geopolitics-bd/
 ## Author
 
 **Adi**
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: [hello@geopoliticsbd.example](mailto:hello@geopoliticsbd.example)
 
 ---
 
