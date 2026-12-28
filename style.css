@@ -340,3 +340,16 @@ body {
   .kpi-strip, .stat-grid { grid-template-columns: 1fr; }
   .about-card { padding: 1.35rem; }
 }
+
+.brand-logo-link, .footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 50%;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.brand-logo-link:hover, .footer-logo-link:hover {
+  transform: scale(1.04);
+  opacity: 0.92;
+}
