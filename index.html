@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bangladesh's international relations: country profiles, bilateral trade, projects and diplomatic timelines." />
   <title>Geopolitics BD</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -66,7 +68,7 @@
           <span class="kpi-meta">Trade charts &amp; timelines</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Active Bilateral Projects</span>
+          <span class="kpi-label">Tracked Bilateral Projects</span>
           <strong id="kpi-projects" class="kpi-value">13</strong>
           <span class="kpi-meta">From curated dossiers</span>
         </div>
@@ -86,6 +88,7 @@
                 <p class="panel-sub">Alphabetical A–Z &bull; Click any country</p>
               </div>
               <span id="partner-count" class="count-tag">0</span>
+              <button id="close-directory" class="icon-btn close-directory" type="button" aria-label="Close directory">&times;</button>
             </div>
 
             <div class="directory-search">
@@ -122,11 +125,16 @@
                 <h2>Interactive World Map</h2>
                 <p class="panel-sub">Every country is clickable &mdash; curated Bangladesh desks are shaded brighter</p>
               </div>
-              <span class="live-pill">TopoJSON World Atlas</span>
+              
             </div>
             <div id="map-container" class="map-container" role="region" aria-label="Interactive world map">
-              <svg id="world-map" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet"></svg>
+              <svg id="world-map" viewBox="0 0 960 390" preserveAspectRatio="xMidYMid meet"></svg>
               <div id="map-tooltip" class="map-tooltip" hidden></div>
+              <div class="map-zoom">
+                <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+                <button id="zoom-reset" type="button" aria-label="Reset map view">&#8634;</button>
+              </div>
             </div>
             <div class="map-legend">
               <span><i class="swatch swatch-bd"></i> Bangladesh (Anchor)</span>
@@ -177,30 +185,32 @@
               </div>
             </div>
 
+            <p id="data-note" class="data-note" hidden></p>
+
             <div class="source-bar">
               <span>Sources:</span>
               <div id="source-tags" class="source-tags"></div>
             </div>
           </article>
 
-          <div id="curated-section" class="curated-section" hidden>
-            <div class="split-grid">
-              <article class="panel">
-                <div class="panel-header">
-                  <div>
-                    <h3>5-Year Trade Trajectory</h3>
-                    <p class="panel-sub">Exports vs. imports with Bangladesh (USD Billions, indicative)</p>
-                  </div>
-                  <div class="seg-control" role="group" aria-label="Chart type">
-                    <button id="chart-bar-btn" class="seg-btn active" type="button">Bar</button>
-                    <button id="chart-line-btn" class="seg-btn" type="button">Line</button>
-                  </div>
-                </div>
-                <div class="chart-wrap">
-                  <canvas id="tradeChart"></canvas>
-                </div>
-              </article>
+          <article id="trade-panel" class="panel" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>5-Year Trade Trajectory</h3>
+                <p id="trade-sub" class="panel-sub"></p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Chart type">
+                <button id="chart-bar-btn" class="seg-btn active" type="button">Bar</button>
+                <button id="chart-line-btn" class="seg-btn" type="button">Line</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="tradeChart"></canvas>
+            </div>
+            <p id="trade-source" class="trade-source"></p>
+          </article>
 
+          <div id="curated-section" class="curated-section" hidden>
               <article class="panel">
                 <div class="panel-header">
                   <div>
@@ -212,11 +222,11 @@
                     <option value="Operational">Operational</option>
                     <option value="Ongoing">Ongoing</option>
                     <option value="Paused">Paused</option>
+                    <option value="Planned">Planned</option>
                   </select>
                 </div>
                 <ul id="project-list" class="project-list"></ul>
               </article>
-            </div>
 
             <article class="panel">
               <div class="panel-header">
@@ -233,8 +243,8 @@
           <article id="uncurated-section" class="panel" hidden>
             <div class="panel-header">
               <div>
-                <h3>Global Profile Only</h3>
-                <p class="panel-sub">A full Bangladesh bilateral dossier (trade trends, projects, and diplomatic timeline) has not been published for this country yet.</p>
+                <h3>No dossier yet</h3>
+                <p class="panel-sub">Projects and a diplomatic timeline have not been written for this country yet. <a id="relations-link" class="text-link" target="_blank" rel="noopener noreferrer">Search Wikipedia for background &rarr;</a></p>
               </div>
             </div>
           </article>
@@ -265,8 +275,10 @@
       </main>
     </div>
 
+    <button id="open-directory" class="directory-fab" type="button">Search countries</button>
+
     <footer class="footer">
-      <p>Global country profiles powered by <strong>REST Countries</strong> &amp; <strong>world-atlas TopoJSON</strong>. Curated bilateral trade desks use indicative FY24 placeholders for research &amp; portfolio presentation.</p>
+      <p>Global country profiles powered by <strong>mledoze/countries</strong> (ODbL), <strong>World Bank</strong> &amp; <strong>world-atlas</strong>. Trade data: <strong>IMF IMTS</strong> where shown. Dossiers are AI-assisted; check linked sources before citing.</p>
       <div class="footer-links">
         <a href="index.html">Monitor</a>
         <span>&bull;</span>
@@ -275,6 +287,7 @@
     </footer>
   </div>
 
+  <script src="theme.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

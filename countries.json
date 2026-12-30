@@ -7,58 +7,73 @@
     "subregion": "East Asia",
     "relationsSince": "1972",
     "status": "Strategic Partnership",
-    "tradeVolume": "$4.1B",
-    "tradeBalance": "-$1.5B",
-    "odaCommitment": "Big-B Initiative",
-    "topExport": "RMG & Footwear",
-    "topImport": "Machinery & Vehicles",
-    "summary": "Long-standing development partner anchoring Bay of Bengal industrial connectivity and port infrastructure.",
+    "odaCommitment": "Yen loans & BIG-B",
+    "topExport": "Garments, leather footwear",
+    "topImport": "Machinery, vehicles, steel",
+    "summary": "A leading development partner. In October 2026 the two governments recast the BIG-B initiative as “BIG-B for Shared Prosperity”, alongside an Economic Partnership Agreement and a defence equipment transfer agreement.",
     "sources": [
-      "MoFA BD",
-      "JICA"
+      {
+        "label": "Japan PM's Office, 2023",
+        "url": "https://japan.kantei.go.jp/content/000126574.pdf"
+      },
+      {
+        "label": "Japan MOFA, 2026",
+        "url": "https://www.mofa.go.jp/mofaj/files/101107469.pdf"
+      },
+      {
+        "label": "Embassy of Japan",
+        "url": "https://www.bd.emb-japan.go.jp/itpr_en/11_000001_00654.html"
+      }
     ],
-    "tradeTrend": {
-      "labels": [
-        "FY20",
-        "FY21",
-        "FY22",
-        "FY23",
-        "FY24"
-      ],
-      "exports": [
-        1.3,
-        1.2,
-        1.5,
-        1.7,
-        1.3
-      ],
-      "imports": [
-        2.1,
-        2.4,
-        2.8,
-        2.7,
-        2.8
-      ]
-    },
     "projects": [
       {
         "name": "Matarbari Deep Sea Port",
         "sector": "Maritime",
         "status": "Ongoing",
-        "note": "Flagship coastal logistics hub"
+        "note": "Logistics, energy and industry hub"
       },
       {
-        "name": "DHAKA MRT Line 6",
+        "name": "Dhaka MRT Line 6",
         "sector": "Transit",
         "status": "Operational",
-        "note": "Urban mass rapid transit"
+        "note": "First metro line, opened December 2022"
+      },
+      {
+        "name": "Dhaka airport Terminal 3",
+        "sector": "Aviation",
+        "status": "Ongoing",
+        "note": "Preparing for operation"
       }
     ],
     "timeline": [
       {
-        "date": "2023",
+        "date": "10 Feb 1972",
         "category": "Diplomacy",
-        "event": "Elevated bilateral ties to Strategic Partnership."
+        "event": "Japan recognises Bangladesh."
+      },
+      {
+        "date": "28 Dec 2022",
+        "category": "Connectivity",
+        "event": "First section of MRT Line 6 opens.",
+        "url": "https://www.bd.emb-japan.go.jp/itpr_en/11_000001_00654.html"
+      },
+      {
+        "date": "26 Apr 2023",
+        "category": "Diplomacy",
+        "event": "Ties elevated to a Strategic Partnership.",
+        "url": "https://japan.kantei.go.jp/content/000126574.pdf"
+      },
+      {
+        "date": "2026",
+        "category": "Trade",
+        "event": "Economic Partnership Agreement signed.",
+        "url": "https://www.mofa.go.jp/mofaj/files/101107469.pdf"
+      },
+      {
+        "date": "27 Oct 2026",
+        "category": "Diplomacy",
+        "event": "Joint statement: ¥50 billion emergency loan and defence equipment transfer agreement.",
+        "url": "https://www.mofa.go.jp/mofaj/files/101107469.pdf"
       }
     ]
   },
@@ -69,59 +84,91 @@
     "region": "Asia",
     "subregion": "South Asia",
     "relationsSince": "1971",
-    "status": "Comprehensive Partnership",
-    "tradeVolume": "$13.6B",
-    "tradeBalance": "-$9.8B",
+    "status": "Neighbour, relations under reset",
     "odaCommitment": "Lines of Credit",
-    "topExport": "Textiles & RMG",
-    "topImport": "Cotton & Machinery",
-    "summary": "Immediate neighbor with deep cross-border rail, power grid, and transit linkages.",
+    "topExport": "Garments, jute goods",
+    "topImport": "Cotton, food, fuel, machinery",
+    "summary": "Bangladesh's largest neighbour, linked by trade, power and transit. Ties have been strained since August 2024, with trade curbs in 2025 and the Ganges water treaty expiring without a successor in December 2026.",
     "sources": [
-      "Bangladesh Bank",
-      "MEA"
-    ],
-    "tradeTrend": {
-      "labels": [
-        "FY20",
-        "FY21",
-        "FY22",
-        "FY23",
-        "FY24"
-      ],
-      "exports": [
-        1.1,
-        1.3,
-        1.9,
-        2.1,
-        1.9
-      ],
-      "imports": [
-        6.5,
-        8.6,
-        13.6,
-        11.1,
-        11.7
-      ]
-    },
-    "projects": [
       {
-        "name": "Akhaura-Agartala Rail Link",
-        "sector": "Rail",
-        "status": "Operational",
-        "note": "Cross-border connectivity"
+        "label": "India MEA brief",
+        "url": "https://www.mea.gov.in/Portal/ForeignRelation/Bilateral-Brief-Bangladesh-February-2024.pdf"
       },
       {
-        "name": "Maitree Super Thermal",
+        "label": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/427246/ganges-treaty-expires-tomorrow-no-new-deal-in"
+      },
+      {
+        "label": "TBS News",
+        "url": "https://www.tbsnews.net/economy/india-now-restricts-land-port-imports-garments-fruits-and-other-select-items-bangladesh"
+      }
+    ],
+    "projects": [
+      {
+        "name": "India–Bangladesh Friendship Pipeline",
         "sector": "Energy",
         "status": "Operational",
-        "note": "Power cooperation"
+        "note": "Diesel supply, inaugurated March 2023"
+      },
+      {
+        "name": "Maitree Super Thermal Power Plant",
+        "sector": "Energy",
+        "status": "Operational",
+        "note": "Coal-fired joint venture at Rampal"
+      },
+      {
+        "name": "Akhaura–Agartala Rail Link",
+        "sector": "Rail",
+        "status": "Paused",
+        "note": "Inaugurated November 2023; reported idle a year later"
       }
     ],
     "timeline": [
       {
-        "date": "2022",
+        "date": "6 Dec 1971",
+        "category": "Diplomacy",
+        "event": "India recognises Bangladesh."
+      },
+      {
+        "date": "6 Jun 2015",
+        "category": "Border",
+        "event": "Land Boundary Agreement ratification instruments exchanged.",
+        "url": "https://www.mea.gov.in/Portal/ForeignRelation/Bilateral-Brief-Bangladesh-February-2024.pdf"
+      },
+      {
+        "date": "Sep 2022",
         "category": "Trade",
-        "event": "CEPA negotiations advanced."
+        "event": "Leaders agree to begin CEPA negotiations.",
+        "url": "https://www.mea.gov.in/Portal/ForeignRelation/Bilateral-Brief-Bangladesh-February-2024.pdf"
+      },
+      {
+        "date": "1 Nov 2023",
+        "category": "Connectivity",
+        "event": "Rail links and a Maitree power unit inaugurated.",
+        "url": "https://www.narendramodi.in/prime-ministers-of-india-and-bangladesh-to-jointly-inaugurate-three-development-projects-on-1st-november-575598"
+      },
+      {
+        "date": "Aug 2024",
+        "category": "Diplomacy",
+        "event": "Sheikh Hasina leaves for India after her government falls."
+      },
+      {
+        "date": "Apr 2025",
+        "category": "Trade",
+        "event": "India ends the transshipment facility for Bangladeshi exports.",
+        "url": "https://www.business-standard.com/external-affairs-defence-security/news/india-bangladesh-transshipment-facility-export-muhammad-yunus-modi-125041000658_1.html"
+      },
+      {
+        "date": "May 2025",
+        "category": "Trade",
+        "event": "India restricts land-port imports of Bangladeshi garments and other goods.",
+        "url": "https://www.tbsnews.net/economy/india-now-restricts-land-port-imports-garments-fruits-and-other-select-items-bangladesh"
+      },
+      {
+        "date": "12 Dec 2026",
+        "category": "Water",
+        "event": "1996 Ganges Water Sharing Treaty expires with no successor agreed.",
+        "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/427246/ganges-treaty-expires-tomorrow-no-new-deal-in"
       }
     ]
   },
@@ -132,59 +179,71 @@
     "region": "Asia",
     "subregion": "East Asia",
     "relationsSince": "1975",
-    "status": "Comprehensive Strategic Cooperative",
-    "tradeVolume": "$20.0B",
-    "tradeBalance": "-$18.6B",
-    "odaCommitment": "BRI Financing",
-    "topExport": "Apparel & Jute",
-    "topImport": "Capital Goods & Textiles",
-    "summary": "Largest merchandise trading partner and major supplier of industrial inputs and infrastructure contracting.",
+    "status": "Comprehensive Strategic Cooperative Partnership",
+    "odaCommitment": "Belt and Road financing",
+    "topExport": "Garments, leather, jute",
+    "topImport": "Machinery, textiles, electronics",
+    "summary": "A major trading partner and infrastructure financier. The June 2026 communiqué pledged work on Mongla port, the Chattogram economic zone and the Teesta river project.",
     "sources": [
-      "EPB",
-      "Customs"
-    ],
-    "tradeTrend": {
-      "labels": [
-        "FY20",
-        "FY21",
-        "FY22",
-        "FY23",
-        "FY24"
-      ],
-      "exports": [
-        0.6,
-        0.7,
-        0.7,
-        0.8,
-        0.7
-      ],
-      "imports": [
-        11.5,
-        14.2,
-        19.8,
-        18.9,
-        19.3
-      ]
-    },
-    "projects": [
       {
-        "name": "Padma Bridge Rail Link",
-        "sector": "Rail",
-        "status": "Operational",
-        "note": "Southern corridor link"
+        "label": "China MFA communiqué, 2026",
+        "url": "https://www.mfa.gov.cn/eng/zy/gb/202606/t20260626_11953167.html"
       },
+      {
+        "label": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93China_relations"
+      }
+    ],
+    "projects": [
       {
         "name": "Karnaphuli Tunnel",
         "sector": "Connectivity",
         "status": "Operational",
-        "note": "Chattogram river crossing"
+        "note": "Opened October 2023"
+      },
+      {
+        "name": "Padma Bridge Rail Link",
+        "sector": "Rail",
+        "status": "Operational",
+        "note": "Chinese-financed and built"
+      },
+      {
+        "name": "Mongla Port Modernisation",
+        "sector": "Maritime",
+        "status": "Planned",
+        "note": "Named in the 2026 communiqué"
+      },
+      {
+        "name": "Teesta River Restoration",
+        "sector": "Water",
+        "status": "Planned",
+        "note": "Feasibility study stage"
       }
     ],
     "timeline": [
       {
-        "date": "2024",
+        "date": "4 Oct 1975",
         "category": "Diplomacy",
-        "event": "High-level bilateral summit in Beijing."
+        "event": "Diplomatic relations established.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93China_relations"
+      },
+      {
+        "date": "Oct 2016",
+        "category": "Diplomacy",
+        "event": "Xi Jinping visits; Bangladesh joins the Belt and Road Initiative.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93China_relations"
+      },
+      {
+        "date": "Jul 2024",
+        "category": "Diplomacy",
+        "event": "Ties upgraded to a comprehensive strategic cooperative partnership.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93China_relations"
+      },
+      {
+        "date": "26 Jun 2026",
+        "category": "Diplomacy",
+        "event": "Joint communiqué during PM Tarique Rahman's visit.",
+        "url": "https://www.mfa.gov.cn/eng/zy/gb/202606/t20260626_11953167.html"
       }
     ]
   },
@@ -195,53 +254,68 @@
     "region": "Americas",
     "subregion": "North America",
     "relationsSince": "1972",
-    "status": "Economic & Security Dialogue",
-    "tradeVolume": "$10.5B",
-    "tradeBalance": "+$5.8B",
-    "odaCommitment": "USAID / DFC",
-    "topExport": "RMG & Footwear",
-    "topImport": "Scrap, Cotton & Soy",
-    "summary": "Single-largest export destination for Bangladeshi apparel alongside Indo-Pacific maritime engagement.",
+    "status": "Trade & security partner",
+    "odaCommitment": "US development & DFC",
+    "topExport": "Garments, footwear",
+    "topImport": "Cotton, soybeans, scrap, LPG",
+    "summary": "Bangladesh's largest single-country market for garments. A reciprocal trade agreement was signed in February 2026, but a US Supreme Court tariff ruling later that month left its footing in question.",
     "sources": [
-      "USTR",
-      "EPB"
+      {
+        "label": "Trade agreement overview",
+        "url": "https://en.wikipedia.org/wiki/2026_US%E2%80%93Bangladesh_Reciprocal_Trade_Agreement"
+      },
+      {
+        "label": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/news/after-the-us-supreme-court-strikes-down-reciprocal-tariffs-why-bangladesh-must-reassess-its-4111231"
+      }
     ],
-    "tradeTrend": {
-      "labels": [
-        "FY20",
-        "FY21",
-        "FY22",
-        "FY23",
-        "FY24"
-      ],
-      "exports": [
-        5.8,
-        6.9,
-        9.4,
-        8.3,
-        8.1
-      ],
-      "imports": [
-        2.1,
-        2.3,
-        2.8,
-        2.5,
-        2.4
-      ]
-    },
     "projects": [
       {
-        "name": "Indo-Pacific Maritime Security",
-        "sector": "Security",
-        "status": "Ongoing",
-        "note": "Coast Guard capacity building"
+        "name": "Biman–Boeing order",
+        "sector": "Aviation",
+        "status": "Planned",
+        "note": "14 aircraft, agreed April 2026"
+      },
+      {
+        "name": "Energy cooperation MoU",
+        "sector": "Energy",
+        "status": "Planned",
+        "note": "US LNG and LPG supply, May 2026"
       }
     ],
     "timeline": [
       {
-        "date": "2023",
+        "date": "4 Apr 1972",
+        "category": "Diplomacy",
+        "event": "United States recognises Bangladesh."
+      },
+      {
+        "date": "Jun 2013",
         "category": "Trade",
-        "event": "TICFA council consultations."
+        "event": "US suspends Bangladesh's GSP trade benefits."
+      },
+      {
+        "date": "Nov 2013",
+        "category": "Trade",
+        "event": "TICFA trade and investment framework signed."
+      },
+      {
+        "date": "9 Feb 2026",
+        "category": "Trade",
+        "event": "Agreement on Reciprocal Trade signed; tariff set at 19%.",
+        "url": "https://en.wikipedia.org/wiki/2026_US%E2%80%93Bangladesh_Reciprocal_Trade_Agreement"
+      },
+      {
+        "date": "20 Feb 2026",
+        "category": "Trade",
+        "event": "US Supreme Court strikes down the emergency-powers tariffs.",
+        "url": "https://www.thedailystar.net/business/news/after-the-us-supreme-court-strikes-down-reciprocal-tariffs-why-bangladesh-must-reassess-its-4111231"
+      },
+      {
+        "date": "30 Apr 2026",
+        "category": "Trade",
+        "event": "Biman agrees to buy 14 Boeing aircraft.",
+        "url": "https://en.wikipedia.org/wiki/2026_US%E2%80%93Bangladesh_Reciprocal_Trade_Agreement"
       }
     ]
   },
@@ -252,53 +326,64 @@
     "region": "Asia",
     "subregion": "Southeast Asia",
     "relationsSince": "1972",
-    "status": "Border & Humanitarian Desk",
-    "tradeVolume": "$0.3B",
-    "tradeBalance": "-$0.2B",
-    "odaCommitment": "UN / Regional Aid",
-    "topExport": "Pharmaceuticals",
-    "topImport": "Timber & Agri",
-    "summary": "Southeastern land and maritime neighbor defined by Rohingya humanitarian diplomacy and border stability.",
+    "status": "Rohingya crisis & border",
+    "odaCommitment": "UN humanitarian appeal",
+    "topExport": "Pharmaceuticals, consumer goods",
+    "topImport": "Timber, farm produce, fish",
+    "summary": "Relations are dominated by the Rohingya crisis: Bangladesh shelters about a million refugees, and repatriation has stalled. In November 2026 the International Court of Justice ruled on The Gambia's genocide case against Myanmar.",
     "sources": [
-      "UNHCR",
-      "MoFA BD"
+      {
+        "label": "ICJ",
+        "url": "https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-pre-01-00-en.pdf"
+      },
+      {
+        "label": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93Myanmar_relations"
+      }
     ],
-    "tradeTrend": {
-      "labels": [
-        "FY20",
-        "FY21",
-        "FY22",
-        "FY23",
-        "FY24"
-      ],
-      "exports": [
-        0.04,
-        0.03,
-        0.04,
-        0.03,
-        0.04
-      ],
-      "imports": [
-        0.18,
-        0.16,
-        0.22,
-        0.24,
-        0.25
-      ]
-    },
     "projects": [
       {
         "name": "Bhasan Char Relocation",
         "sector": "Humanitarian",
         "status": "Ongoing",
-        "note": "Temporary shelter management"
+        "note": "Refugee housing, from December 2020"
+      },
+      {
+        "name": "Rohingya Repatriation",
+        "sector": "Humanitarian",
+        "status": "Paused",
+        "note": "2017 arrangement has not produced returns"
       }
     ],
     "timeline": [
       {
-        "date": "2024",
-        "category": "Security",
-        "event": "Heightened Rakhine border monitoring."
+        "date": "1972",
+        "category": "Diplomacy",
+        "event": "Diplomatic relations established.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93Myanmar_relations"
+      },
+      {
+        "date": "14 Mar 2012",
+        "category": "Maritime",
+        "event": "ITLOS delimits the Bay of Bengal maritime boundary."
+      },
+      {
+        "date": "Aug 2017",
+        "category": "Humanitarian",
+        "event": "Mass Rohingya flight into Bangladesh begins.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93Myanmar_relations"
+      },
+      {
+        "date": "Nov 2017",
+        "category": "Humanitarian",
+        "event": "Repatriation arrangement signed.",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93Myanmar_relations"
+      },
+      {
+        "date": "19 Nov 2026",
+        "category": "Law",
+        "event": "ICJ delivers judgment finding Myanmar responsible for genocide.",
+        "url": "https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-pre-01-00-en.pdf"
       }
     ]
   }

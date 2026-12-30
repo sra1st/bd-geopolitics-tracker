@@ -1,0 +1,27 @@
+name: Update trade data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 5 * *"
+  push:
+    branches: [main]
+    paths: ["scripts/update_trade.py", ".github/workflows/update-trade.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_trade.py
+      - run: |
+          [ -f trade.json ] || exit 0
+          git add trade.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update IMF trade data"
+          git push

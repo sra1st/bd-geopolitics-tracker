@@ -26,7 +26,9 @@ Tracking Bangladesh’s foreign policy, trade flows, and regional clout—minus 
 - **Vanilla JavaScript** — Dynamic filtering, DOM rendering, theme persistence
 - **Chart.js** — Interactive bilateral trade visualizations
 - **TopoJSON Client** — World map rendering
-- **REST Countries API** — Global country metadata
+- **mledoze/countries** (ODbL), bundled as `world.json` — Global country metadata
+- **World Bank API** — Population
+- **IMF IMTS** — Bilateral goods trade, saved to `trade.json` by a monthly GitHub Action
 
 ---
 
@@ -40,8 +42,9 @@ geopolitics-bd/
 ├── app.js           # Map, directory, charts, timelines, and data loading
 ├── theme.js         # Synchronized dark/light theme switcher
 ├── countries.json   # Curated Bangladesh bilateral dossiers
+├── world.json       # Bundled country metadata
 ├── logo.svg         # Custom minimalist globe logo
-└── profile.svg      # Avatar for the About page
+└── profile.jpg      # Avatar for the About page
 ```
 
 ---
@@ -50,8 +53,8 @@ geopolitics-bd/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/geopolitics-bd.git
-   cd geopolitics-bd
+   git clone https://github.com/sra1st/bd-geopolitics-tracker.git
+   cd bd-geopolitics-tracker
    ```
 
 2. **Run locally**
@@ -66,8 +69,8 @@ geopolitics-bd/
 
 ## Data Sources & Disclaimer
 
-- Global country profiles are powered by **REST Countries** and **world-atlas TopoJSON**.
-- Curated bilateral trade figures use **indicative FY24 placeholders** intended for research, visualization, and portfolio presentation.
+- Global country profiles are powered by **mledoze/countries**, the **World Bank** and **world-atlas TopoJSON**.
+- Trade figures come from the **IMF**. Curated dossiers are AI-assisted summaries; check the linked sources before citing.
 
 ---
 
@@ -79,4 +82,4 @@ geopolitics-bd/
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the [MIT License](LICENSE). The country data in `world.json` comes from [mledoze/countries](https://github.com/mledoze/countries) and remains under the ODbL.

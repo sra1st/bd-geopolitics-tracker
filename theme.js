@@ -13,6 +13,7 @@
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
     syncAria();
+    try { localStorage.setItem("theme", isDark ? "light" : "dark"); } catch (e) {}
     if (typeof window.onThemeChange === "function") {
       window.onThemeChange();
     }
