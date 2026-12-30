@@ -287,7 +287,7 @@ body {
 .about-shell { max-width: 760px; margin: 2.5rem auto 0; }
 .about-card { padding: 2rem; display: flex; flex-direction: column; gap: 1.75rem; }
 .about-profile { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.about-avatar { object-position: center top; width: 112px; height: 112px; border-radius: 24px; border: 1px solid var(--line); object-fit: cover; flex-shrink: 0; }
+.about-avatar { object-position: center 60%; width: 112px; height: 112px; border-radius: 24px; border: 1px solid var(--line); object-fit: cover; flex-shrink: 0; }
 .about-bio { flex: 1; min-width: min(240px, 100%); }
 .about-title { font-family: "Newsreader", Georgia, serif; font-size: 2rem; font-weight: 600; line-height: 1.15; margin-top: 0.2rem; }
 .about-summary { margin-top: 0.65rem; color: var(--ink-2); font-size: 0.96rem; max-width: 56ch; }
